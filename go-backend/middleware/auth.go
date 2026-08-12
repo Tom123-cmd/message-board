@@ -3,6 +3,7 @@ package middleware
 import (
 	"net/http"
 
+	"message-board/config"
 	"message-board/database"
 
 	"github.com/gin-gonic/gin"
@@ -10,7 +11,8 @@ import (
 
 func AuthRequired() gin.HandlerFunc {
 	return func(c *gin.Context) {
-		userID, err := c.Cookie("user_id")
+		cfg := config.LoadConfig()
+		userID, err := c.Cookie(cfg.SessionCookieName)
 		if err != nil || userID == "" {
 			c.JSON(http.StatusUnauthorized, gin.H{"error": "未登录"})
 			c.Abort()

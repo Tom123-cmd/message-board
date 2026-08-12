@@ -172,7 +172,9 @@ All configuration is read from environment variables (see `.env.example`):
 
 | Variable | Description | Default |
 |----------|-------------|---------|
+| `MESSAGE_BOARD_PORT` | HTTP port to listen on | `3251` |
 | `MESSAGE_BOARD_SECRET` | JWT/session signing secret | `dev-secret-change-me` |
+| `MESSAGE_BOARD_COOKIE` | Session cookie name (use a distinct name for multiple instances on one hostname) | `user_id` |
 | `MESSAGE_BOARD_DB` | SQLite database path | `instance/message-board.db` |
 | `ARK_API_KEY` | Volcengine ARK API key (AI moderation) | *(empty)* |
 | `ARK_MODEL` | ARK model endpoint ID | `doubao-seedream-4-0` |

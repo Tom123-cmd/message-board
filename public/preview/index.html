@@ -1,0 +1,62 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>留言板 - 新版本预览</title>
+<style>
+    * { margin: 0; padding: 0; box-sizing: border-box; }
+    html, body { height: 100%; font-family: -apple-system, "PingFang SC", "Microsoft YaHei", sans-serif; background: #1e1e2e; }
+    .topbar {
+        display: flex; align-items: center; gap: 16px;
+        padding: 10px 20px;
+        background: #181825; color: #cdd6f4;
+        font-size: 14px;
+        border-bottom: 1px solid #313244;
+    }
+    .topbar .badge {
+        background: #a6e3a1; color: #11111b;
+        padding: 2px 10px; border-radius: 10px;
+        font-size: 12px; font-weight: 600;
+    }
+    .topbar a { color: #89b4fa; text-decoration: none; margin-left: auto; }
+    .topbar a:hover { text-decoration: underline; }
+    #frame {
+        width: 100%; height: calc(100% - 43px);
+        border: 0; display: block;
+    }
+    .error {
+        display: none; padding: 40px; text-align: center; color: #cdd6f4;
+    }
+    .error a { color: #89b4fa; }
+</style>
+</head>
+<body>
+<div class="topbar">
+    <span class="badge">预览版</span>
+    <span>新版留言板（独立实例，全新数据库）</span>
+    <a href="/" target="_top">← 返回正式版</a>
+</div>
+<iframe id="frame" src=""></iframe>
+<div class="error" id="error">
+    <h2>无法加载预览实例</h2>
+    <p>新版本实例未能加载。请直接访问 <a href="" id="direct">新版本</a>。</p>
+</div>
+<script>
+    (function () {
+        var host = window.location.hostname;
+        var url = 'http://' + host + ':3252/';
+        var frame = document.getElementById('frame');
+        var error = document.getElementById('error');
+        var direct = document.getElementById('direct');
+        direct.href = url;
+        frame.src = url;
+        frame.onload = function () { error.style.display = 'none'; };
+        frame.onerror = function () {
+            frame.style.display = 'none';
+            error.style.display = 'block';
+        };
+    })();
+</script>
+</body>
+</html>

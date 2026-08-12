@@ -1,6 +1,7 @@
 package main
 
 import (
+	"fmt"
 	"log"
 	"net/http"
 	"path/filepath"
@@ -163,8 +164,8 @@ func main() {
 		c.File(filepath.Join("public", c.Request.URL.Path))
 	})
 
-	log.Println("服务器启动在 http://0.0.0.0:3251")
-	if err := r.Run("0.0.0.0:3251"); err != nil {
+	log.Printf("服务器启动在 http://0.0.0.0:%d", cfg.Port)
+	if err := r.Run(fmt.Sprintf("0.0.0.0:%d", cfg.Port)); err != nil {
 		log.Fatalf("服务器启动失败: %v", err)
 	}
 }

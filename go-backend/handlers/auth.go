@@ -6,6 +6,7 @@ import (
 	"strconv"
 	"time"
 
+	"message-board/config"
 	"message-board/database"
 	"message-board/models"
 	"message-board/utils"
@@ -60,7 +61,7 @@ func Register(c *gin.Context) {
 
 	userID, _ := result.LastInsertId()
 
-	c.SetCookie("user_id", strconv.FormatInt(userID, 10), 86400, "/", "", false, true)
+	c.SetCookie(config.LoadConfig().SessionCookieName, strconv.FormatInt(userID, 10), 86400, "/", "", false, true)
 
 	user := models.User{
 		ID:        userID,
@@ -125,7 +126,7 @@ func Login(c *gin.Context) {
 		return
 	}
 
-	c.SetCookie("user_id", strconv.FormatInt(user.ID, 10), 86400, "/", "", false, true)
+	c.SetCookie(config.LoadConfig().SessionCookieName, strconv.FormatInt(user.ID, 10), 86400, "/", "", false, true)
 
 	_, err = database.DB.Exec(
 		"INSERT INTO user_login_log (user_id, ip_address) VALUES (?, ?)",
@@ -148,7 +149,7 @@ func Login(c *gin.Context) {
 }
 
 func Logout(c *gin.Context) {
-	c.SetCookie("user_id", "", -1, "/", "", false, true)
+	c.SetCookie(config.LoadConfig().SessionCookieName, "", -1, "/", "", false, true)
 	c.JSON(http.StatusOK, gin.H{"message": "退出登录成功"})
 }
 
