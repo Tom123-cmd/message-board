@@ -1,0 +1,42 @@
+# Logs
+*.log
+
+# Cookies / session files (may contain credentials)
+cookies*.txt
+*_cookie.txt
+
+# Databases (contain user data)
+instance/*.db*
+backups/
+
+# Python development utilities (kept out of the repo; some contain API keys)
+__pycache__/
+*.pyc
+*.py
+app.log
+
+# Downloaded asset lists / generated background URLs
+background_urls.txt
+
+# Compiled binaries
+message-board
+go-backend/message-board
+
+# Third-party proprietary SDK (Tencent TAC content-security SDK)
+public/tac/
+
+# Unreferenced downloaded image
+public/res/11283626_114504788108_2.jpg
+
+# Editor / IDE
+.trae/
+.idea/
+.vscode/
+
+# Environment files (secrets) — keep .env.example tracked
+.env
+.env.local
+
+# OS
+.DS_Store
+Thumbs.db
